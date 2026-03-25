@@ -1,0 +1,27 @@
+# Crypto Trading credentials — DO NOT COMMIT
+credentials.env
+*.key
+*.secret
+.env
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Data files (can be large)
+strategies/backtest/data/
+*.csv
+*.parquet
+
+# Logs (keep structure but not content)
+logs/*.log
+!logs/.gitkeep
