@@ -122,6 +122,53 @@ crypto-trading/
 
 ---
 
+## 各 Agent 数据来源
+
+### Researcher — 市场调研
+
+| 数据 | 来源 | 获取方式 |
+|------|------|---------|
+| K 线、ticker、funding rate | Binance 公开 REST API | 无需 key，直接 HTTP |
+| 资金费率、爆仓、OI | [Coinglass](https://www.coinglass.com) | `openclaw browser` 打开网页 |
+| TVL、链上资金流 | [DefiLlama](https://defillama.com) | `openclaw browser` |
+| 链上查询（whale、交易所净流入） | [Dune Analytics](https://dune.com) | `openclaw browser` |
+| 技术分析图表 | [TradingView](https://www.tradingview.com) | `openclaw browser` |
+| 恐贪指数 | [Alternative.me](https://alternative.me/crypto/fear-and-greed-index/) | `openclaw browser` |
+| 社交热度 | Twitter/X、CoinGecko trending | `openclaw browser` |
+| 市场概览 | CoinGecko / CoinMarketCap | `openclaw browser` 或公开 API |
+
+### Quant — 因子回测
+
+| 数据 | 来源 | 获取方式 |
+|------|------|---------|
+| 历史 K 线（回测用） | Binance `/api/v3/klines` | Python `ccxt` 或 `python-binance`，无需 key |
+| 历史 funding rate | Binance `/fapi/v1/fundingRate` | 公开 API |
+| 回测计算 | 本地 pandas/numpy | 基于 researcher 的因子假设自建回测 |
+
+> Quant 不用浏览器，纯 API + 本地计算。
+
+### Coder — 交易 Bot 实现
+
+| 数据 | 来源 | 获取方式 |
+|------|------|---------|
+| 实时行情 | Binance WebSocket | 市场数据流 + 用户数据流 |
+| 下单 / 查仓位 / 查余额 | Binance REST API（需 key） | `config/credentials.env` |
+| 信号规格 | quant 产出 `strategies/signal-spec.md` | 文件读取 |
+
+> Coder 是唯一需要 API key 的角色（先 testnet）。
+
+### Operator — 运维监控
+
+| 数据 | 来源 | 获取方式 |
+|------|------|---------|
+| 仓位 / 余额 / PnL | 交易 bot 日志 + Binance API | bot 内置报告 |
+| 实时行情可视化 | Binance 交易界面、TradingView | `openclaw browser` |
+| 链上 / 合约监控 | [Coinglass](https://www.coinglass.com) | `openclaw browser` |
+
+> 核心设计：本地 `openclaw browser` 让 agent 像人一样打开网页"看"数据，不需要付费 API。
+
+---
+
 ## 快速开始
 
 ```bash
